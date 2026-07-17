@@ -1,0 +1,9 @@
+.haxelib/
+bin/
+dump/
+node_modules/
+test-results/
+playwright-report/
+*.hl
+*.n
+.DS_Store
