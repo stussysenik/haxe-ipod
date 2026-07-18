@@ -1,33 +1,33 @@
 # Tasks: add-ipod-core-and-web-shell
 
 ## 1. Toolchain bootstrap
-- [ ] 1.1 Install Haxe 4.3.7 + HashLink; document exact install steps in `README.md`.
-- [ ] 1.2 Project-local haxelib (`haxelib newrepo`); install & pin `utest`.
-- [ ] 1.3 Write `build/*.hxml` (core-interp, core-node, core-hl, web) and `Makefile`
+- [x] 1.1 Install Haxe 4.3.7 + HashLink; document exact install steps in `README.md`.
+- [x] 1.2 Project-local haxelib (`haxelib newrepo`); install & pin `utest`.
+- [x] 1.3 Write `build/*.hxml` (core-interp, core-node, core-hl, web) and `Makefile`
       (`bootstrap`, `build`, `test`, `e2e`, `validate`).
-- [ ] 1.4 CI-shaped `make validate` runs green on a hello-world core + empty test suite.
+- [x] 1.4 CI-shaped `make validate` runs green on a hello-world core + empty test suite.
 
 ## 2. Core model & reducer
-- [ ] 2.1 Port `WorkbenchModel` slices (metadata/playback/presentation/interaction) as
+- [x] 2.1 Port `WorkbenchModel` slices (metadata/playback/presentation/interaction) as
       immutable typedefs + enums; seed state = Blood Orange "Chamakay" fixture.
-- [ ] 2.2 Define `Intent` enum covering the reference reducer's action set (menus, seek,
+- [x] 2.2 Define `Intent` enum covering the reference reducer's action set (menus, seek,
       edit, theming, battery, snapshot, view mode).
-- [ ] 2.3 Implement `reduce` + `normalize` with the reference clamps; exhaustive switch.
-- [ ] 2.4 utest: normalization clamp table + golden intent-sequence → state snapshots.
+- [x] 2.3 Implement `reduce` + `normalize` with the reference clamps; exhaustive switch.
+- [x] 2.4 utest: normalization clamp table + golden intent-sequence → state snapshots.
 
 ## 3. Geometry & color core
-- [ ] 3.1 Port `IPOD_CLASSIC_MM` + `machinedGeometry(shellHeightPx)` + the 5 hardware presets.
-- [ ] 3.2 Port OKLCH conversion, CIEDE2000, grey-family palette generator (6×23), 9 Apple
-      finishes, gasket derivation.
-- [ ] 3.3 utest goldens pinned to values sampled from the reference implementation.
+- [x] 3.1 Port `IPOD_CLASSIC_MM` + `machinedGeometry(shellHeightPx)` + the 5 hardware presets.
+- [x] 3.2 Port OKLCH conversion, CIEDE2000, grey-family palette generator (6×23), 9 Apple
+      finishes, gasket derivation. (Manifest carries 10 authentic finishes; ported all 10.)
+- [x] 3.3 utest goldens pinned to values sampled from the reference implementation.
 
 ## 4. iPod OS navigation & wheel core
-- [ ] 4.1 Navigation machine: screens, 9-item menu with modular wrap, interaction models
+- [x] 4.1 Navigation machine: screens, 9-item menu with modular wrap, interaction models
       (`ipod-os` default, `direct`), edit-mode gating.
-- [ ] 4.2 Wheel quantizer: angle stream → ±1 ticks at the reference threshold; unit tests
+- [x] 4.2 Wheel quantizer: angle stream → ±1 ticks at the reference threshold; unit tests
       including wrap-around at ±180°.
-- [ ] 4.3 Marquee timeline math (pure): offset(t) for loop/reset modes; unit tests.
-- [ ] 4.4 Battery simulation (manual + solar drain); unit tests.
+- [x] 4.3 Marquee timeline math (pure): offset(t) for loop/reset modes; unit tests.
+- [x] 4.4 Battery simulation (manual + solar drain); unit tests.
 
 ## 5. Web shell — device & screen
 - [ ] 5.1 `www/index.html` + static shell; copy `click.mp3` + default artwork from reference.
@@ -45,8 +45,8 @@
 - [ ] 6.4 Color toolbox: grey families, Apple finishes, hex input, per-target recent history.
 
 ## 7. Persistence
-- [ ] 7.1 Storage port + localStorage impl; snapshot save/load/reset with validation clamps.
-- [ ] 7.2 utest for snapshot round-trip + malformed-input rejection (run on all 3 targets
+- [x] 7.1 Storage port + localStorage impl; snapshot save/load/reset with validation clamps.
+- [x] 7.2 utest for snapshot round-trip + malformed-input rejection (run on all 3 targets
       with an in-memory Storage fake).
 
 ## 8. E2E & validation

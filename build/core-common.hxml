@@ -1,0 +1,7 @@
+# Shared config for the core test build across all three proof targets.
+# src/core must stay target-clean: no js.*/hl.*/sys.* and no #if in src/core.
+-cp src
+-cp test
+-lib utest
+--dce full
+--main TestMain

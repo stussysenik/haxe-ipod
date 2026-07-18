@@ -1,0 +1,3 @@
+# Core test suite on HashLink (target 3 of 3).
+build/core-common.hxml
+-hl bin/core.hl

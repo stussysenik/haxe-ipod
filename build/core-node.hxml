@@ -1,0 +1,4 @@
+# Core test suite on Node.js (target 2 of 3).
+build/core-common.hxml
+-js bin/core-node.js
+-D nodejs

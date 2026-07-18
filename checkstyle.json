@@ -1,0 +1,15 @@
+{
+	"defaultSeverity": "INFO",
+	"checks": [
+		{ "type": "Anonymous", "props": {} },
+		{ "type": "AvoidStarImport", "props": {} },
+		{ "type": "EmptyLines", "props": { "severity": "IGNORE" } },
+		{ "type": "FieldDocComment", "props": { "severity": "IGNORE" } },
+		{ "type": "VarTypeHint", "props": { "severity": "IGNORE" } },
+		{ "type": "Trace", "props": { "severity": "WARNING" } },
+		{ "type": "UnusedLocalVar", "props": { "severity": "WARNING" } },
+		{ "type": "NullableParameter", "props": { "severity": "IGNORE" } }
+	],
+	"exclude": {},
+	"version": 1
+}

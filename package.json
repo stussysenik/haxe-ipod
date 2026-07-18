@@ -1,0 +1,11 @@
+{
+  "name": "haxe-ipod-e2e",
+  "private": true,
+  "description": "Dev-only Playwright E2E harness for the haxe-ipod web shell.",
+  "scripts": {
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+	"lineEnds": {
+		"leftCurly": "after",
+		"rightCurly": "both"
+	},
+	"indentation": {
+		"character": "tab"
+	},
+	"whitespace": {},
+	"emptyLines": {}
+}

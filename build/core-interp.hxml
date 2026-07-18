@@ -1,0 +1,3 @@
+# Core test suite on the Haxe eval interpreter (target 1 of 3).
+build/core-common.hxml
+--interp

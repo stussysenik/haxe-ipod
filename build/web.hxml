@@ -1,0 +1,5 @@
+# Web shell: the shipped product. Compiles core + src/web to a single JS bundle.
+-cp src
+--dce full
+--main web.Main
+-js www/app.js
