@@ -10,16 +10,35 @@ timelines, GIF encoding) is pure Haxe proven on three backends; the web shell is
 renderer over `js.html` externs with zero runtime dependencies.
 
 ## Status
-Spec-driven via [OpenSpec](openspec/AGENTS.md). Active change proposals:
+
+Spec-driven via [OpenSpec](openspec/AGENTS.md). **~85% through the first change proposal.**
+
+**Ground truth (verified 2026-07-18 via `make validate` + `make e2e`):**
+
+| Area | State | Proof |
+|------|-------|-------|
+| Toolchain (phase 1) | ✅ done | `make bootstrap` idempotent, sudo-free |
+| Core model, geometry, color, OS, wheel, marquee, battery, persistence (2–4, 7) | ✅ done | **302 assertions green on interp / node / hl**; lint clean; 3600 LOC |
+| Web shell — device & screens (phase 5) | ✅ done | E2E device/screen/ascii/persistence specs pass |
+| Web shell — interaction (phase 6) | 🟡 ~90% | wheel + keyboard + buttons + audio + color toolbox + most inline editors work |
+| E2E & validation (phase 8) | 🟡 8/9 | `make validate` green; **8 of 9 Playwright tests pass** |
+
+**Known-open (the one thing left before this change is done):**
+The Playwright test `edit mode: rating, track, and timecode editors`
+(`test/e2e/shell.spec.ts:72`) fails — the elapsed-timecode `contenteditable` field doesn't commit
+`1:00` before assertion (a focus/clear-before-type race in `src/web/Renderer.hx` `editableTime`).
+Everything else in that test (rating stars, track number) passes. Full resume checklist lives in
+[`tasks.md` → Handoff](openspec/changes/add-ipod-core-and-web-shell/tasks.md).
+
+**Active change proposals:**
 
 1. [`add-ipod-core-and-web-shell`](openspec/changes/add-ipod-core-and-web-shell/proposal.md) —
-   toolchain, core model/reducer, iPod OS, click wheel, theming, persistence, web shell.
-   **In progress.**
+   toolchain, core model/reducer, iPod OS, click wheel, theming, persistence, web shell. **In progress.**
 2. [`add-canvas-export-pipeline`](openspec/changes/add-canvas-export-pipeline/proposal.md) —
-   PNG/GIF/MP4 export via a state-driven canvas renderer and a pure-Haxe GIF encoder.
+   PNG/GIF/MP4 export via a state-driven canvas renderer and a pure-Haxe GIF encoder. **Not started.**
 
-Read [`openspec/project.md`](openspec/project.md) for conventions and the
-reference-measurement ground rules.
+Read [`openspec/project.md`](openspec/project.md) for conventions, the reference-measurement ground
+rules, and the **200k-token-per-session budget cap** (a hard rule after one session overran to ~500k).
 
 ## Toolchain
 Pinned and installed **project-locally** — nothing touches your system, no `sudo`:

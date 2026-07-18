@@ -62,3 +62,28 @@ Reference implementation: `/data/v0-ipod` (do not modify it; read it for parity 
 
 ## External Dependencies
 - None at runtime (static web app). Dev-time: Haxe compiler, haxelib packages, Node (Playwright).
+
+## Session Resource Budget (hard rule)
+- **Ceiling: 200k tokens per working session.** This is a hard cap, not a target. A single
+  over-long session on 2026-07-18 burned ~500k tokens finishing the web shell — good output,
+  wrong economics. Do not repeat that.
+- **Track burn continuously.** Roughly checkpoint every ~50k. When you cross ~150k, stop taking
+  on new scope: land what compiles, update `tasks.md` + README status, commit, and hand off.
+- **Prefer resumable checkpoints over heroic finishes.** A green `make validate` + an honest
+  `tasks.md` + a WIP commit is a better session end than one more feature that blows the budget.
+- **Delegate wide reads.** Broad codebase sweeps go to Explore/Task subagents so the main context
+  stays lean; read only the lines you're about to change.
+- If the work genuinely needs more than 200k, split it across sessions along `tasks.md` phase
+  boundaries rather than running one session hot.
+
+## Progress Snapshot (updated 2026-07-18)
+Ground truth from `make validate` + `make e2e` on 2026-07-18:
+- **Core (phases 1–4, 7): DONE.** 302 assertions green on interp / node / hl; lint clean; 3600 LOC.
+- **Web shell (phases 5, 6): implemented, mostly proven.** Device chrome, screens, scaling,
+  marquee, click-wheel + keyboard, buttons + audio, color toolbox, and most inline editors work.
+- **E2E: 8 passing, 1 failing.** The failing test is `edit mode: rating, track, and timecode
+  editors` (`test/e2e/shell.spec.ts:72`) — the elapsed-timecode contenteditable commit does not
+  land `1:00` before assertion. This is the single known-open item; see README "Resume here".
+- **openspec strict validate not re-run** this session: the npm `openspec` package is a 0.0.0
+  stub with no CLI in this environment. Deltas are structurally unchanged since commit 50c0457,
+  which validated 2/2 strict.

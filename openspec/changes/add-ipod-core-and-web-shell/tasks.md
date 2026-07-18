@@ -30,19 +30,21 @@
 - [x] 4.4 Battery simulation (manual + solar drain); unit tests.
 
 ## 5. Web shell — device & screen
-- [ ] 5.1 `www/index.html` + static shell; copy `click.mp3` + default artwork from reference.
-- [ ] 5.2 DOM renderer: device chrome (case, bezel, chamfer/sheen overlays), glass overlay,
+- [x] 5.1 `www/index.html` + static shell; copy `click.mp3` + default artwork from reference.
+- [x] 5.2 DOM renderer: device chrome (case, bezel, chamfer/sheen overlays), glass overlay,
       status bar + SVG battery, menu screen (split-pane), now-playing screen.
-- [ ] 5.3 Fit-to-viewport scaling with portrait width-lock; view modes flat/focus/ascii/preview.
-- [ ] 5.4 Marquee renderer driven by core timeline (rAF).
+- [x] 5.3 Fit-to-viewport scaling with portrait width-lock; view modes flat/focus/ascii/preview.
+- [x] 5.4 Marquee renderer driven by core timeline (rAF).
 
 ## 6. Web shell — interaction
-- [ ] 6.1 Click-wheel pointer handling (capture, atan2, exclusion zones) → wheel quantizer
+- [x] 6.1 Click-wheel pointer handling (capture, atan2, exclusion zones) → wheel quantizer
       → intents; keyboard fallback (arrows/enter/escape).
-- [ ] 6.2 Buttons (Menu/Prev/Next/Play/Center) with reference press feel; click.mp3 pool +
+- [x] 6.2 Buttons (Menu/Prev/Next/Play/Center) with reference press feel; click.mp3 pool +
       synthesized mechanical center click.
 - [ ] 6.3 Inline editors: text, time, duration, track number, rating stars, artwork upload.
-- [ ] 6.4 Color toolbox: grey families, Apple finishes, hex input, per-target recent history.
+      **Partial:** text / artwork / rating stars / track-number editors work; the elapsed-timecode
+      contenteditable commit is flaky (see 8.1). Finish + green the E2E test to close this.
+- [x] 6.4 Color toolbox: grey families, Apple finishes, hex input, per-target recent history.
 
 ## 7. Persistence
 - [x] 7.1 Storage port + localStorage impl; snapshot save/load/reset with validation clamps.
@@ -52,6 +54,24 @@
 ## 8. E2E & validation
 - [ ] 8.1 Playwright: wheel navigation, menu→now-playing flow, edit mode, seek, battery,
       snapshot persistence across reload, screenshot spec for the device shell.
+      **8/9 green** as of 2026-07-18; the one failing case is `edit mode: rating, track, and
+      timecode editors` (elapsed-timecode commit). Fix ties to task 6.3.
 - [ ] 8.2 Side-by-side visual review vs `/data/v0-ipod` dev server; record deviations.
-- [ ] 8.3 `make validate` green (all targets + tests + lint). Record LOC count vs ≤8k target.
+      Now-Playing confirmed 1:1 during the session; formal deviation log not recorded yet.
+- [x] 8.3 `make validate` green (all targets + tests + lint). LOC: 3600 (≤8k target). ✔ 2026-07-18.
 - [ ] 8.4 `openspec validate add-ipod-core-and-web-shell --strict --no-interactive` passes.
+      Could not re-run: npm `openspec` is a 0.0.0 stub with no CLI here. Was 2/2 strict at commit
+      50c0457 and deltas are structurally unchanged since. Re-verify with a real openspec CLI.
+
+---
+## Handoff (2026-07-18)
+**Session budget note:** this change is ~85% done. Core (1–4, 7) fully proven; web shell (5, 6)
+implemented. Remaining work is small and bounded — do it in one focused session under the 200k cap
+(see `project.md` → Session Resource Budget).
+
+**Resume here (in order):**
+1. Fix the flaky elapsed-timecode contenteditable commit → green `test/e2e/shell.spec.ts:72`
+   (`src/web/Renderer.hx` `editableTime`/`onCommit`; likely a focus/clear-before-type race).
+2. `make e2e` → 9/9. Then `make validate` → green. Flip 6.3 / 8.1 to `[x]`.
+3. Record the 8.2 deviation log vs `/data/v0-ipod`.
+4. Re-run 8.4 strict validation with a working openspec CLI, then archive the change.
