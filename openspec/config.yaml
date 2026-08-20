@@ -1,0 +1,84 @@
+schema: spec-driven
+
+context: |
+  haxe-ipod — a rebuild of the iPod Classic web clone at
+  /Users/s3nik/Desktop/v0-ipod (React 19 / Next.js 15, 247 commits, 54 living
+  OpenSpec capabilities, ~34k LOC) in Haxe, at the same maturity and
+  completeness, from a platform-agnostic core that compiles unchanged to js,
+  interp and HashLink.
+
+  SOURCE OF TRUTH: read DOCS/THESIS.md before authoring any artifact — it holds
+  the two loss functions, the bar, the roadmap, the open gates and the
+  falsifiers. DOCS/DECISIONS.md tracks decision status; only the user promotes a
+  decision to agreed. DOCS/FACTORY.md is the operating manual. CLAUDE.md is the
+  law and wins over every other file in the repo.
+
+  TWO OBJECTIVES, optimized by the same units of work:
+  - L1 fidelity — scored in DOCS/PARITY.md, one row per capability the
+    reference earned, GREEN only when a probe printed exit 0. The reference is
+    the specification and is read-only; a behavior is correct because it matches
+    a measurement taken from it, never because it seems right.
+  - L2 substrate — every friction met on the way to L1 is a row in
+    DOCS/SUBSTRATE.md with a reproduction and a minute count, and that ledger is
+    the deliverable to /Users/s3nik/Desktop/valoric. A row without a
+    reproduction is an opinion.
+
+  This repo is deliberately BROWNFIELD: an existing ~3.6k-LOC Haxe tree extended
+  against an existing reference, never restarted. Any place a record format or a
+  workflow step assumes a blank tree is itself a DOCS/SUBSTRATE.md BROWNFIELD row.
+
+  Tech stack:
+  - Haxe 4.3.x pinned, project-local toolchain under .toolchain/ via
+    `make bootstrap`. Builds are .hxml files; there is no bundler.
+  - src/core/ is platform-agnostic: zero platform imports, zero #if branches,
+    no Dynamic, no untyped. Data-oriented — immutable state, pure
+    (State, Intent) -> State reducers, exhaustive switch over enums, final by
+    default. This is the compile-everywhere claim and it is what the experiment
+    tests.
+  - src/platform/ and src/web/ are the only places #if lives.
+  - Core tests are utest, run on three backends — interp, node-js, HashLink —
+    and the three must agree. A core gate on one backend is one third of a
+    result.
+  - Playwright E2E for the web shell. Node and pnpm are test-time only; zero
+    runtime JS dependencies ship in the bundle unless a spec delta justifies
+    each one by name (D7).
+
+  Roles (never mixed in one session):
+  - Scholar sessions read the reference and its git history and write
+    DOCS/READINGS.md entries — source by path and SHA, mechanism-level takeaway,
+    spec-impact line. The distinctive beat is archaeology: the reference earned
+    its quality across 247 commits and the sequence is the signal, so
+    openspec/changes/archive/ and `git log -S` are primary sources.
+  - Teacher sessions author proposals, spec deltas and tasks only — zero
+    implementation code. Every non-obvious claim cites a READINGS entry.
+  - Student sessions implement exactly one approved change. Ambiguity in a spec
+    is a bug in the spec, fixed there, never improvised around in code.
+  - The user holds product shape, the visual bar and every one-way door, and is
+    the only one who promotes a decision to agreed. No visual gate is ever
+    self-certified.
+
+rules:
+  proposal:
+    - Include a "Non-goals" section
+    - One subsystem per change — decompose rather than bundle
+    - Name the DOCS/PARITY.md rows the change moves, and say which verdict each
+      is expected to reach. A change that moves no parity row must say why it
+      exists anyway
+    - State which DOCS/DECISIONS.md entries the change depends on; a change may
+      not proceed to spec while a dependency is contested
+  specs:
+    - Every requirement testable; no TBDs
+    - A parity requirement SHALL name its measurement in the reference by path,
+      and by commit SHA where the behavior is historical. "Matches the
+      reference" with no citation is not a requirement
+    - Define public interfaces as closed algebraic types — enums with exhaustive
+      matching, option over sentinel, typedefs over Dynamic — so illegal
+      implementations are unrepresentable
+    - Requirements touching src/core SHALL state that the behavior holds
+      identically on interp, node-js and HashLink
+  tasks:
+    - Small, independently verifiable steps sized to one session under the 200k
+      ceiling
+    - Every task carries a "Gate:" line naming the exact command that proves it
+      and the symbol to grep if the box is ever in doubt
+    - Never commit or stage — the user reviews and commits manually

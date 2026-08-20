@@ -1,0 +1,56 @@
+{
+  "wave": 1,
+  "waveTitle": "Install the factory",
+  "change": [
+    "add-factory-workflow",
+    "add-parity-ledger",
+    "add-substrate-feedback",
+    "add-ipod-core-and-web-shell",
+    "add-canvas-export-pipeline"
+  ],
+  "task": "add-factory-workflow 4.1-6.2 (2026-08-01, student). verify.sh cumulative gate suite written and green; ablations proven: #if-in-core -> red naming the compile-everywhere law (4.2), corrupt PARITY score line -> Records --check exit 1 naming both numbers (3.1). status.sh, make board and Board.hx still byte-identical after the Ledgers.hx refactor. First --write healed the hand-authored drift in the THESIS state block (Substrate 0 -> 2). All 10 tasks of add-factory-workflow ticked; openspec validate exit 0.",
+  "parity": {
+    "green": 0,
+    "red": 0,
+    "webOnly": 0,
+    "out": 0,
+    "unprobed": 54,
+    "total": 54,
+    "recorded": "2026-08-01"
+  },
+  "substrate": {
+    "rows": 4,
+    "withRepro": 4,
+    "hole": 0,
+    "friction": 1,
+    "brownfield": 3,
+    "recorded": "2026-08-01"
+  },
+  "gates": {
+    "make_validate": "PASSED 2026-08-01, exit 0 — 302 assertions / 95 tests green on all three targets (interp, node-js, HL/C native), checkstyle 'No issues found.', 'src LOC: 3600', 'validate: OK'. The inherited 302 figure is now observed and matches. NOT PROVEN: target 3 ran as HL/C, not the HL JIT VM, which has no arm64 build (SUBSTRATE 2026-08-01 FRICTION); `make bootstrap` still fails (linux64-only, SUBSTRATE 2026-08-01 BROWNFIELD) so this ran against Homebrew haxe 4.3.7, not .toolchain/.",
+    "make_e2e": "FAILED 2026-08-01, exit 1 — '8 passed (8.9s), 1 failed: [chromium] test/e2e/shell.spec.ts:72 edit mode: rating, track, and timecode editors'. The assertion is shell.spec.ts:95 `expect(elapsed).toHaveText(\"1:00\")`; locator resolved 14x to '0:47' — the editableTime commit race, exactly as the inherited claim described. Now observed.",
+    "verify_sh": "PASSED 2026-08-01, exit 0 — repository shape, Records --check, make build, make test (interp+node+HL/C), make lint all green; 9 NOT PROVEN gap lines printed; ablations: #if-in-core red/green (4.2), corrupt score line red/green (3.1).",
+    "status_sh": "PASSED 2026-08-01, exit 0 — Board.hx gate output byte-identical via ./status.sh and `make board` after the Ledgers.hx refactor.",
+    "openspec_validate": "PASSED 2026-08-01 — add-factory-workflow, add-parity-ledger, add-substrate-feedback all print 'is valid' under --strict --no-interactive (openspec 1.4.1 at ~/.npm-global/bin/openspec; `npx openspec@1.4.1` fails with ETARGET, use `npx --no-install openspec`). NOT PROVEN: the two pre-existing changes were not re-validated."
+  },
+  "next": [
+    "add-parity-ledger 2.1 — derive the 54 rows mechanically from v0-ipod/openspec/specs/ and gate that the table matches",
+    "add-parity-ledger 2.2 — write the first probe (state-model) and record whatever it prints, RED included",
+    "add-substrate-feedback — full change: one row per friction with reproduction, gate make validate stays green",
+    "add-ipod-core-and-web-shell — the first visual surface: wheel + screen, served and handed to the user"
+  ],
+  "parked": [
+    "DECIDE — approve or veto the three Wave 1-2 changes before any of them is implemented",
+    "DECIDE — D3: is the 3D studio in scope for 1.0.0, or OUT with a recorded reason?",
+    "REVIEW — side-by-side check of the existing web shell against the reference; nothing has been visually compared yet",
+    "SCHOLAR — read the 54 spec.md bodies in v0-ipod/openspec/specs/; until then every Reference mechanism cell in PARITY.md is an inference",
+    "SCHOLAR — read the 30 archived changes in v0-ipod/openspec/changes/archive/; the growth sequence is the richest unread source in the experiment"
+  ],
+  "carry": [
+    "openspec CLI is v1.4.1 via npx; valoric's loop.md warns npx openspec resolves to nothing there, but it resolved fine here on 2026-08-01",
+    "haxe, jq and node are all on PATH globally at /opt/homebrew/bin; .toolchain/ is absent so `make bootstrap` has never run in this environment",
+    "the reference at /Users/s3nik/Desktop/v0-ipod is read-only ground truth and must never be modified or committed into"
+  ],
+  "blocked": false,
+  "notes": "Read DOCS/THESIS.md, then CLAUDE.md, then the one change directory in play. Nothing else until the unit demands it."
+}

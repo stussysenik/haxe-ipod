@@ -1,0 +1,28 @@
+{
+	"permissions": {
+		"allow": [
+			"./status.sh",
+			"./verify.sh",
+			"make board",
+			"make validate",
+			"haxe -cp tasks --run *",
+			"haxe --version",
+			"openspec validate:*",
+			"openspec list:*",
+			"git status",
+			"git log",
+			"git diff",
+			"git show",
+			"git ls-files",
+			"git rev-parse",
+			"grep:*",
+			"rg:*",
+			"ls:*",
+			"wc:*",
+			"sed -n:*"
+		],
+		"ask": [
+			"chrome-devtools*"
+		]
+	}
+}
