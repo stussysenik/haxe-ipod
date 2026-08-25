@@ -252,6 +252,9 @@ class Renderer {
 			if (secs != null) {
 				commit(secs);
 			}
+			// After dispatch + renderer.update, isFocused might still be true
+			// during event dispatch, blocking textContent update. Force it.
+			el.textContent = text;
 		});
 	}
 
@@ -261,6 +264,7 @@ class Renderer {
 			if (n != null) {
 				commit(n);
 			}
+			el.textContent = text;
 		});
 	}
 

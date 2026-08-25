@@ -91,25 +91,27 @@ class Input {
 			// Enter (commit) and Escape (exit) still act as wheel controls.
 			final t:js.html.Element = cast e.target;
 			final inInput = t != null && (t.tagName == "INPUT" || t.tagName == "TEXTAREA");
+			final inContentEditable = t != null && t.getAttribute("contenteditable") == "true";
+			final inEditable = inInput || inContentEditable;
 			switch (e.key) {
-				case "ArrowDown" if (!inInput):
+				case "ArrowDown" if (!inEditable):
 					onWheelTick(1);
 					e.preventDefault();
-				case "ArrowUp" if (!inInput):
+				case "ArrowUp" if (!inEditable):
 					onWheelTick(-1);
 					e.preventDefault();
-				case "ArrowRight" if (!inInput):
+				case "ArrowRight" if (!inEditable):
 					onButton(Next);
-				case "ArrowLeft" if (!inInput):
+				case "ArrowLeft" if (!inEditable):
 					onButton(Prev);
-				case "Enter":
+				case "Enter" if (!inContentEditable):
 					// preventDefault stops a focused wheel button from also
 					// firing its native click (which would double-dispatch).
 					onButton(Center);
 					e.preventDefault();
 				case "Escape":
 					onButton(MenuButton);
-				case " " if (!inInput):
+				case " " if (!inEditable):
 					onButton(PlayPause);
 					e.preventDefault();
 				case _:

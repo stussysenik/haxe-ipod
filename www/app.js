@@ -1727,38 +1727,42 @@ web_Input.prototype = {
 		window.document.addEventListener("keydown",function(e) {
 			var t = e.target;
 			var inInput = t != null && (t.tagName == "INPUT" || t.tagName == "TEXTAREA");
+			var inContentEditable = t != null && t.getAttribute("contenteditable") == "true";
+			var inEditable = inInput || inContentEditable;
 			switch(e.key) {
 			case " ":
-				if(!inInput) {
+				if(!inEditable) {
 					_gthis.onButton(core_ipod_OsButton.PlayPause);
 					e.preventDefault();
 				}
 				break;
 			case "ArrowDown":
-				if(!inInput) {
+				if(!inEditable) {
 					_gthis.onWheelTick(1);
 					e.preventDefault();
 				}
 				break;
 			case "ArrowLeft":
-				if(!inInput) {
+				if(!inEditable) {
 					_gthis.onButton(core_ipod_OsButton.Prev);
 				}
 				break;
 			case "ArrowRight":
-				if(!inInput) {
+				if(!inEditable) {
 					_gthis.onButton(core_ipod_OsButton.Next);
 				}
 				break;
 			case "ArrowUp":
-				if(!inInput) {
+				if(!inEditable) {
 					_gthis.onWheelTick(-1);
 					e.preventDefault();
 				}
 				break;
 			case "Enter":
-				_gthis.onButton(core_ipod_OsButton.Center);
-				e.preventDefault();
+				if(!inContentEditable) {
+					_gthis.onButton(core_ipod_OsButton.Center);
+					e.preventDefault();
+				}
 				break;
 			case "Escape":
 				_gthis.onButton(core_ipod_OsButton.MenuButton);
@@ -2002,6 +2006,7 @@ web_Renderer.prototype = {
 			if(secs != null) {
 				commit(secs);
 			}
+			el.textContent = text;
 		});
 	}
 	,editableInt: function(el,commit) {
@@ -2010,6 +2015,7 @@ web_Renderer.prototype = {
 			if(n != null) {
 				commit(n);
 			}
+			el.textContent = text;
 		});
 	}
 	,wheelLabel: function(cls,text) {
